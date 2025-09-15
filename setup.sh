@@ -46,31 +46,15 @@ $COMPOSE_CMD exec wordpress wp core install \
     --admin_user=admin \
     --admin_password=password \
     --admin_email=admin@example.com \
+    --locale=ru_RU \
     --allow-root
 
 # Install required plugins
-#$COMPOSE_CMD exec wordpress wp plugin install wp-stateless --activate --allow-root
 $COMPOSE_CMD exec wordpress wp plugin install media-cloud-sync --activate --allow-root
-#$COMPOSE_CMD exec wordpress wp plugin install elementor --activate
 $COMPOSE_CMD exec wordpress wp plugin install all-in-one-wp-migration --activate --allow-root
 
 # Install required themes
 $COMPOSE_CMD exec wordpress wp theme install cubic --activate --allow-root
-
-# Configure WP-Stateless for S3
-$COMPOSE_CMD exec wordpress wp option update sm '{
-  "mode": "cdn",
-  "body": {
-    "mode": "cdn",
-    "bucket": "1781d75f2d53-prestigious-tamsin",
-    "key": "NSY29D4TL3LKSXCB2EA2",
-    "secret": "FVLenhe2Y0b4KQk31MJ6vca58fvlZ51jBlX34uUJ",
-    "region": "ru1",
-    "endpoint": "https://s3.ru1.storage.beget.cloud",
-    "use_ssl": "true",
-    "bucket_verified": "true"
-  }
-}' --format=json  --allow-root
 
 # Set permalinks
 $COMPOSE_CMD exec wordpress wp rewrite structure '/%postname%/' --allow-root
