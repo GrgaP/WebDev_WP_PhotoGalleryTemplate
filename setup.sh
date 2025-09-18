@@ -56,8 +56,25 @@ $COMPOSE_CMD exec wordpress wp plugin install all-in-one-wp-migration --activate
 # Install required themes
 $COMPOSE_CMD exec wordpress wp theme install cubic --activate --allow-root
 
+# Test with minimal configuration
+$COMPOSE_CMD exec wordpress wp option update sm '{
+  "mode": "cdn",
+  "body": {
+    "mode": "cdn",
+    "bucket": "1781d75f2d53-prestigious-tamsin",
+    "key": "NSY29D4TL3LKSXCB2EA2",
+    "secret": "FVLenhe2Y0b4KQk31MJ6vca58fvlZ51jBlX34uUJ",
+    "region": "ru1",
+    "endpoint": "s3.ru1.storage.beget.cloud",
+  }
+}' --format=json --allow-root
+
 # Set permalinks
 $COMPOSE_CMD exec wordpress wp rewrite structure '/%postname%/' --allow-root
 $COMPOSE_CMD exec wordpress wp rewrite flush --allow-root
+
+# Apply the permission fixes
+$COMPOSE_CMD exec wordpress chown -R www-data:www-data /var/www/html
+$COMPOSE_CMD exec wordpress chmod -R 775 /var/www/html/wp-content
 
 echo "Setup complete! WordPress is running on http://localhost:8000"
